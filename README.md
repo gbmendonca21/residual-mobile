@@ -2,15 +2,17 @@
 
 Projeto independente do sistema web. Não altera o repositório compartilhado, o GitHub Pages nem a estrutura do Supabase.
 
-O APK abre `https://residual.verticedg.workers.dev/` em uma WebView Android. Usa o login existente, mantém a sessão no armazenamento privado do aplicativo e oferece seleção de anexos e salvamento de downloads. Links externos abrem em outro aplicativo. Não contém chaves do Supabase nem credenciais de usuários.
+O APK abre `https://residual.app.br/` em uma WebView Android. Usa o login existente, mantém a sessão no armazenamento privado do aplicativo e oferece seleção de anexos e salvamento de downloads. Links externos abrem em outro aplicativo. Não contém chaves do Supabase nem credenciais de usuários.
 
-Nome: **Residual**. Identificador definitivo: **`br.com.residual.app`**. A versão 1.0.0 tem `versionCode=1` e usa uma chave de assinatura de produção, distinta da chave de desenvolvimento da prévia.
+Nome: **Residual**. Identificador definitivo: **`br.com.residual.app`**. A versão 1.0.3 tem `versionCode=4` e mantém a chave de assinatura de produção usada desde a versão 1.0.0.
 
 ## Instalar e compartilhar
 
 Baixe o APK atual nos [Releases](https://github.com/gbmendonca21/residual-mobile/releases). Compartilhe apenas o link do APK com os colaboradores. No Android, abra o arquivo baixado e permita a instalação pelo navegador quando o sistema solicitar. Entre com a mesma conta usada no site.
 
 A versão definitiva é uma instalação separada da prévia `Residual · Teste`. Ela não migra a sessão da prévia; faça login novamente. Depois de validar o acesso, a prévia pode ser desinstalada.
+
+A versão 1.0.3 troca o endereço Cloudflare gratuito por `residual.app.br`. Instale por cima das versões definitivas anteriores, sem desinstalar. Será necessário entrar novamente no novo domínio. Publique esta versão somente depois de validar o DNS, o HTTPS e a abertura do sistema no domínio novo.
 
 ## Atualizações
 

@@ -8,8 +8,13 @@ public class NavigationPolicyTest {
         assertTrue(NavigationPolicy.isInternal(NavigationPolicy.HOME));
         assertTrue(NavigationPolicy.isInternal(NavigationPolicy.HOME + "auth?next=%2Fdocumentos"));
         assertTrue(NavigationPolicy.isInternal(NavigationPolicy.HOME + "documentos#arquivo"));
+        assertTrue(NavigationPolicy.isInternal("https://RESIDUAL.APP.BR:443/auth"));
     }
     @Test public void rejectsOldHostingOtherWorkersAndHostSpoofing() {
+        assertFalse(NavigationPolicy.isInternal("https://residual.verticedg.workers.dev/"));
+        assertFalse(NavigationPolicy.isInternal("https://residual.app.br.evil.test/"));
+        assertFalse(NavigationPolicy.isInternal("https://evil.test@residual.app.br/"));
+        assertFalse(NavigationPolicy.isInternal("https://residual.app.br:8443/"));
         assertFalse(NavigationPolicy.isInternal("https://ragcodebr.github.io/another-project/"));
         assertFalse(NavigationPolicy.isInternal("https://ragcodebr.github.io/sistema-residual/../another-project/"));
         assertFalse(NavigationPolicy.isInternal("https://ragcodebr.github.io.evil.test/sistema-residual/"));
@@ -21,7 +26,7 @@ public class NavigationPolicyTest {
         assertFalse(NavigationPolicy.isInternal("https://residual.verticedg.workers.dev:8443/"));
     }
     @Test public void rejectsUnsafeProtocols() {
-        for (String url : new String[] {"javascript:alert(1)", "file:///data/secret", "content://private", "http://ragcodebr.github.io/sistema-residual/", null}) {
+        for (String url : new String[] {"javascript:alert(1)", "file:///data/secret", "content://private", "http://residual.app.br/", null}) {
             assertFalse(NavigationPolicy.isInternal(url));
             assertFalse(NavigationPolicy.isExternalAllowed(url));
         }
